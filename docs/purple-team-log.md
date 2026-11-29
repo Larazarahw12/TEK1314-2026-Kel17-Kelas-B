@@ -23,9 +23,11 @@
 
 | Tahap | Red Team | Blue Team | Bukti |
 |---|---|---|---|
-| 1. Serang (Baseline) | Jalankan `hydra -l root -P rockyou.txt ssh://192.168.17.5:2222` | Amati Security Onion untuk alert brute-force | _[SS proses Hydra berjalan]_ <br> _[SS dashboard Security Onion]_ |
-| 2. Deteksi | — | Cek alert "SSH Brute Force" atau `grep "Failed password" /var/log/auth.log` di Target-Node | _[SS alert atau SS hasil grep]_ |
-| 3. Analisis | _Jelaskan teknik brute-force pakai wordlist rockyou.txt, tujuan menebak kredensial valid_ | _Root cause: Fail2ban aktif tapi threshold kurang ketat / belum optimal_ | _(catatan teks)_ |
+| 1. Serang (Baseline) | Jalankan `hydra -l root -P rockyou.txt ssh://192.168.17.5:2222` | Memantau dashboard Security Onion (Squert) untuk alert brute-force selama serangan berlangsung | <img width="1920" height="1080" alt="Credential_stuffing_SSH" src="https://github.com/user-attachments/assets/ce22a5ff-8178-47d1-8bf8-9340283b2492" /> |
+| 2. Deteksi | — | 	Alert berhasil terdeteksi: signature ET SCAN LibSSH Based Frequent SSH Connections Likely BruteForce Attack (SID 2006546) muncul di Squert. Pada Terget Node dikonfirmasi dengan `grep "Failed password" /var/log/auth.log` yang menunjukkan belasan percobaan gagal berurutan | <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/842979f3-621a-4cb7-b23d-bdfd3f4963ae" />
+ <br> <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/7e9bca18-95f3-4e25-8865-7f46ed7d129c" />
+ |
+| 3. Analisis | Teknik brute force menggunakan wordlist rockyou.txt, tujuannya menemukan kredensial valid secara trial-and-error, dan hasil yang didapat adalah kredensial cisco/password berhasil ditemukan | _Root cause: Fail2ban aktif tapi threshold kurang ketat / belum optimal_ | _(catatan teks)_ |
 | 4. Respons (Mitigasi) | — | Perketat `maxretry` & `bantime` di `/etc/fail2ban/jail.local`, restart service | _[SS diff config jail.local sebelum]_ <br> _[SS diff config jail.local sesudah]_ |
 | 5. Verifikasi | Ulangi `hydra -l root -P rockyou.txt ssh://192.168.17.5:2222` | Konfirmasi IP Attacker-Node ke-ban: `fail2ban-client status sshd` | _[SS status fail2ban menunjukkan IP di-ban]_ |
 
