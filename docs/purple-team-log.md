@@ -12,7 +12,7 @@
 | Tahap | Red Team | Blue Team | Bukti |
 |---|---|---|---|
 | 1. Serang (Baseline) | Menjalankan nmap -sV -O -p- 192.168.17.5 dari Attacker-Node untuk memetakan port terbuka, versi layanan, dan sistem operasi target | Memantau dashboard Security Onion (Squert) secara real-time selama scanning berlangsung | <img width="1600" height="900" alt="Scanning_nmap" src="https://github.com/user-attachments/assets/8e967292-3135-4ecf-bd39-d29512f9069c" /> |
-| 2. Deteksi | — | Alert berhasil terdeteksi oleh sensor, ditandai munculnya beberapa signature ET SCAN (NMAP OS Detection Probe, Nmap Scripting Engine User-Agent, Possible Nmap User-Agent) di Squert | <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5e05472c-756d-4649-a245-d63b69fff702" /> |
+| 2. Deteksi | — | Alert berhasil terdeteksi oleh Squert, ditandai munculnya beberapa signature ET SCAN (NMAP OS Detection Probe, Nmap Scripting Engine User-Agent, Possible Nmap User-Agent) di Squert | <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5e05472c-756d-4649-a245-d63b69fff702" /> |
 | 3. Analisis | Teknik Nmap yang digunakan (-sV untuk version detection, -O untuk OS fingerprinting, -p- untuk full port scan) serta tujuannya sebagai tahap reconnaissance dalam cyber kill chain | _Root cause: apakah IDS belum punya rule untuk port scan_ | _(catatan teks di Incident Report)_ |
 | 4. Respons (Mitigasi) | — | Tambahkan/aktifkan rule deteksi scan (Suricata) di Security Onion | _[SS config/rule sebelum]_ <br> _[SS config/rule sesudah]_ |
 | 5. Verifikasi | Ulangi `nmap -sV -p- 192.168.17.5` | Konfirmasi alert scan sekarang muncul | _[SS alert baru muncul]_ |
