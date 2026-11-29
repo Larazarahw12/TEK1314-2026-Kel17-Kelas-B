@@ -11,8 +11,7 @@
 
 | Tahap | Red Team | Blue Team | Bukti |
 |---|---|---|---|
-| 1. Serang (Baseline) | Jalankan `nmap -sV -p- 192.168.17.5` dari Attacker-Node | Amati Security Onion (Kibana/Alerts) saat serangan berjalan | <img width="1600" height="900" alt="Scanning_nmap" src="https://github.com/user-attachments/assets/8e967292-3135-4ecf-bd39-d29512f9069c" />
-  <br> <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5e05472c-756d-4649-a245-d63b69fff702" />|
+| 1. Serang (Baseline) | Jalankan `nmap -sV -p- 192.168.17.5` dari Attacker-Node | Amati Security Onion (Kibana/Alerts) saat serangan berjalan | <img width="1600" height="900" alt="Scanning_nmap" src="https://github.com/user-attachments/assets/8e967292-3135-4ecf-bd39-d29512f9069c" /> <br> <img width="1920" height="1080" alt="image" src="https://github.com/user-attachments/assets/5e05472c-756d-4649-a245-d63b69fff702" />|
 | 2. Deteksi | — | Cek apakah muncul alert "Port Scan"/"Nmap Detected". Jika tidak, catat sebagai temuan | _[SS alert, atau catatan "tidak terdeteksi"]_ |
 | 3. Analisis | _Jelaskan teknik nmap (scan port & versi service/OS) dan tujuannya (reconnaissance)_ | _Root cause: apakah IDS belum punya rule untuk port scan_ | _(catatan teks di Incident Report)_ |
 | 4. Respons (Mitigasi) | — | Tambahkan/aktifkan rule deteksi scan (Suricata) di Security Onion | _[SS config/rule sebelum]_ <br> _[SS config/rule sesudah]_ |
