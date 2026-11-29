@@ -72,7 +72,6 @@ Pengujian dilakukan pada dua sesi (8 dan 29 November 2026) karena perbedaan konf
 | (https://drive.google.com/drive/folders/1utC57sxdRvg-GlhfzAfTyZJqaGZknn-F?usp=sharing) | Video demo siklus penuh Purple Team Loop. Jika file terlalu besar, lihat tautan video di bawah |
 | [docs/presentation-final/slides.pdf](docs/presentation-final/slides.pdf) | Slide presentasi final (format PDF) |
 
-**Tautan video demo (unlisted):** [MASUKKAN TAUTAN VIDEO]
 
 ### Dokumen Fase 1-3
 
