@@ -1,29 +1,43 @@
-# Purple Team Log - Kelompok 17
+# Purple Team Log - Kelompok 17 (SIMONAT)
 
-## Skenario 1: Reconnaissance (nmap)
+Log ini mencatat 5 tahap Purple Team Loop untuk setiap skenario serangan pada
+`attack_plan.md`. Dimutakhirkan hingga Minggu ke-14/15.
+
+**Arsitektur:**
+- Target-Node: `192.168.17.5` (Ubuntu Server 22.04, SSH port 2222)
+- Attacker-Node: `192.168.17.100` (Kali Linux)
+- Monitoring: `192.168.17.200` (Security Onion)
+
+---
+
+## Skenario 1: Reconnaissance (Port/Service Scanning - nmap)
 
 | Tahap | Red Team | Blue Team | Bukti |
 |---|---|---|---|
-| 1. Serang (Baseline) | | | |
-| 2. Deteksi | - | | |
-| 3. Analisis | | | |
-| 4. Respons | - | | |
-| 5. Verifikasi | | | |
+| 1. Serang (Baseline) | Jalankan `nmap -sV -p- 192.168.17.5` dari Attacker-Node | Amati Security Onion (Kibana/Alerts) saat serangan berjalan | _[SS terminal nmap]_ <br> _[SS dashboard Security Onion]_ |
+| 2. Deteksi | — | Cek apakah muncul alert "Port Scan"/"Nmap Detected". Jika tidak, catat sebagai temuan | _[SS alert, atau catatan "tidak terdeteksi"]_ |
+| 3. Analisis | _Jelaskan teknik nmap (scan port & versi service/OS) dan tujuannya (reconnaissance)_ | _Root cause: apakah IDS belum punya rule untuk port scan_ | _(catatan teks di Incident Report)_ |
+| 4. Respons (Mitigasi) | — | Tambahkan/aktifkan rule deteksi scan (Suricata) di Security Onion | _[SS config/rule sebelum]_ <br> _[SS config/rule sesudah]_ |
+| 5. Verifikasi | Ulangi `nmap -sV -p- 192.168.17.5` | Konfirmasi alert scan sekarang muncul | _[SS alert baru muncul]_ |
 
-## Skenario 2: Brute-force SSH (Hydra)
+---
+
+## Skenario 2: Exploitation/Akses (Brute-force SSH - Hydra)
+
 | Tahap | Red Team | Blue Team | Bukti |
 |---|---|---|---|
-| 1. Serang (Baseline) | | | |
-| 2. Deteksi | - | | |
-| 3. Analisis | | | |
-| 4. Respons | - | | |
-| 5. Verifikasi | | | |
+| 1. Serang (Baseline) | Jalankan `hydra -l root -P rockyou.txt ssh://192.168.17.5:2222` | Amati Security Onion untuk alert brute-force | _[SS proses Hydra berjalan]_ <br> _[SS dashboard Security Onion]_ |
+| 2. Deteksi | — | Cek alert "SSH Brute Force" atau `grep "Failed password" /var/log/auth.log` di Target-Node | _[SS alert atau SS hasil grep]_ |
+| 3. Analisis | _Jelaskan teknik brute-force pakai wordlist rockyou.txt, tujuan menebak kredensial valid_ | _Root cause: Fail2ban aktif tapi threshold kurang ketat / belum optimal_ | _(catatan teks)_ |
+| 4. Respons (Mitigasi) | — | Perketat `maxretry` & `bantime` di `/etc/fail2ban/jail.local`, restart service | _[SS diff config jail.local sebelum]_ <br> _[SS diff config jail.local sesudah]_ |
+| 5. Verifikasi | Ulangi `hydra -l root -P rockyou.txt ssh://192.168.17.5:2222` | Konfirmasi IP Attacker-Node ke-ban: `fail2ban-client status sshd` | _[SS status fail2ban menunjukkan IP di-ban]_ |
 
-## Skenario 3: MQTT data palsu (mosquitto_pub)
+---
+
+## Skenario 3: Web/API/Protokol IoT (Publish Data Palsu ke MQTT)
+
 | Tahap | Red Team | Blue Team | Bukti |
 |---|---|---|---|
-| 1. Serang (Baseline) | | | |
-| 2. Deteksi | - | | |
-| 3. Analisis | | | |
-| 4. Respons | - | | |
-| 5. Verifikasi | | | |
+| 1. Serang (Baseline) | Jalankan `mosquitto_pub -h 192.168.17.5 -t "sensor/ph" -m "99.9"` tanpa kredensial | Cek apakah data palsu masuk ke dashboard/database | _[SS data palsu terkirim/muncul di dashboard]_ |
+| 2. Deteksi | — | Cek log Mosquitto (`/var/log/mosquitto/mosquitto.log`) atau alert Security Onion | _[SS log, atau catatan "tidak ada alert"]_ |
+| 3. Analisis | _Jelaskan tujuan: menyusupkan data sensor palsu karena broker tanpa autentikasi (`allow_anonymous true`)_ | _Root cause: broker MQTT belum menerapkan autentikasi (checklist hardening poin 8
