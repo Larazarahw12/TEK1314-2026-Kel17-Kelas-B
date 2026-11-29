@@ -40,4 +40,16 @@ Log ini mencatat 5 tahap Purple Team Loop untuk setiap skenario serangan pada
 |---|---|---|---|
 | 1. Serang (Baseline) | Jalankan `mosquitto_pub -h 192.168.17.5 -t "sensor/ph" -m "99.9"` tanpa kredensial | Cek apakah data palsu masuk ke dashboard/database | _[SS data palsu terkirim/muncul di dashboard]_ |
 | 2. Deteksi | — | Cek log Mosquitto (`/var/log/mosquitto/mosquitto.log`) atau alert Security Onion | _[SS log, atau catatan "tidak ada alert"]_ |
-| 3. Analisis | _Jelaskan tujuan: menyusupkan data sensor palsu karena broker tanpa autentikasi (`allow_anonymous true`)_ | _Root cause: broker MQTT belum menerapkan autentikasi (checklist hardening poin 8
+| 3. Analisis | _Jelaskan tujuan: menyusupkan data sensor palsu karena broker tanpa autentikasi (`allow_anonymous true`)_ | _Root cause: broker MQTT belum menerapkan autentikasi (checklist hardening poin 8 - Belum)_ | _(catatan teks)_ |
+| 4. Respons (Mitigasi) | — | Edit `/etc/mosquitto/mosquitto.conf`: set `allow_anonymous false`, buat `password_file`, restart broker | _[SS config sebelum]_ <br> _[SS config sesudah]_ |
+| 5. Verifikasi | Ulangi `mosquitto_pub -h 192.168.17.5 -t "sensor/ph" -m "99.9"` tanpa kredensial | Konfirmasi publish ditolak (connection refused/not authorized) | _[SS pesan gagal/ditolak]_ |
+
+---
+
+## Ringkasan Status
+
+| Skenario | Terdeteksi di Baseline? | Mitigasi Diterapkan | Berhasil Digagalkan Setelah Mitigasi? |
+|---|---|---|---|
+| 1. Nmap Scan | _____ | _____ | _____ |
+| 2. SSH Brute-force | _____ | _____ | _____ |
+| 3. MQTT Fake Publish | _____ | _____ | _____ |
