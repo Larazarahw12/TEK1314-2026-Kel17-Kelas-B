@@ -35,9 +35,9 @@
 
 | Tahap | Red Team | Blue Team | Bukti |
 |---|---|---|---|
-| 1. Serang (Baseline) | Jalankan `mosquitto_pub -h 192.168.17.5 -t "sensor/ph" -m "99.9"` tanpa kredensial | Cek apakah data palsu masuk ke dashboard/database | _[SS data palsu terkirim/muncul di dashboard]_ |
-| 2. Deteksi | — | Cek log Mosquitto (`/var/log/mosquitto/mosquitto.log`) atau alert Security Onion | _[SS log, atau catatan "tidak ada alert"]_ |
-| 3. Analisis | _Jelaskan tujuan: menyusupkan data sensor palsu karena broker tanpa autentikasi (`allow_anonymous true`)_ | _Root cause: broker MQTT belum menerapkan autentikasi (checklist hardening poin 8 - Belum)_ | _(catatan teks)_ |
+| 1. Serang (Baseline) | Lakukan brute force kredensial MQTT menggunakan Metasploit (auxiliary/scanner/mqtt/connect) dan wordlist rockyou.txt hingga ditemukan kredensial lemah simonat:password123. Selain itu, kirim data sensor palsu bernilai ekstrem ke SIMONAT `mosquitto_pub -h 192.168.17.5 -u simonat -P password123 -t "simonat/SIMONAT-001/sensor" -m '{"suhu":99.5,"ph":1.2,"ntu":999,"seq":9999,"timestamp":"2026-11-29T10:30:00Z"}'` | Pantau dashboard web SIMONAT (http://192.168.17.5/dashboard) | <img width="1600" height="900" alt="Hasil_dashboard_mqtt_spoofing" src="https://github.com/user-attachments/assets/ad0d6892-baab-45d9-a8eb-f8ad932a0a23" /> |
+| 2. Deteksi | — | Cek alert Squert di Security Onion | <img width="1600" height="900" alt="MQTT_spoofing_29 November" src="https://github.com/user-attachments/assets/34a536e5-9d9b-436a-a28c-85c7a7eb90ea" /> |
+| 3. Analisis | Menebak kredensial broker MQTT yang lemah (simonat:password123), lalu menyusupkan telemetri sensor palsu untuk memanipulasi pembacaan monitoring pada sistem SIMONAT. | Kredensial MQTT memakai password lemah (password123) yang mudah ditembus serangan kamus. Tidak ada pemisahan hak akses topik (ACL): akun simonat yang dipakai dashboard web memiliki izin readwrite, sehingga siapa pun yang mengetahui kredensial tersebut dapat mem-publish data sensor palsu.| _(catatan teks)_ |
 | 4. Respons (Mitigasi) | — | Edit `/etc/mosquitto/mosquitto.conf`: set `allow_anonymous false`, buat `password_file`, restart broker | _[SS config sebelum]_ <br> _[SS config sesudah]_ |
 | 5. Verifikasi | Ulangi `mosquitto_pub -h 192.168.17.5 -t "sensor/ph" -m "99.9"` tanpa kredensial | Konfirmasi publish ditolak (connection refused/not authorized) | _[SS pesan gagal/ditolak]_ |
 
