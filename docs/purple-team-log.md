@@ -1,8 +1,5 @@
 # Purple Team Log - Kelompok 17 (SIMONAT)
 
-Log ini mencatat 5 tahap Purple Team Loop untuk setiap skenario serangan pada
-`attack_plan.md`. Dimutakhirkan hingga Minggu ke-14/15.
-
 **Arsitektur:**
 - Target-Node: `192.168.17.5` (Ubuntu Server 22.04, SSH port 2222)
 - Attacker-Node: `192.168.17.100` (Kali Linux)
