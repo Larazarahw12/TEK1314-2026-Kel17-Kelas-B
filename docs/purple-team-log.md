@@ -42,11 +42,3 @@
 | 5. Verifikasi | Ulangi `mosquitto_pub -h 192.168.17.5 -t "sensor/ph" -m "99.9"` tanpa kredensial | Konfirmasi publish ditolak (connection refused/not authorized) | _[SS pesan gagal/ditolak]_ |
 
 ---
-
-## Ringkasan Status
-
-| Skenario | Terdeteksi di Baseline? | Mitigasi Diterapkan | Berhasil Digagalkan Setelah Mitigasi? |
-|---|---|---|---|
-| 1. Nmap Scan | _____ | _____ | _____ |
-| 2. SSH Brute-force | _____ | _____ | _____ |
-| 3. MQTT Fake Publish | _____ | _____ | _____ |
